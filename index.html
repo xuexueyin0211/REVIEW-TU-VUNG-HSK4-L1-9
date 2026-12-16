@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khởi động HSK4 Bài 1-9 | 学赢中文 Xueying Zhongwen</title>
+<style>
+:root {
+  --ink: #3b1230; --ink-soft: #6b4a5c;
+  --pink-100: #fdf2f8; --pink-200: #fbcfe8; --pink-300: #f9a8d4;
+  --pink-600: #db2777; --pink-700: #be185d; --pink-800: #9d174d;
+  --ok: #15803d; --ok-bg: #dcfce7; --bad: #be123c; --bad-bg: #ffe4e6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Be Vietnam Pro", "Segoe UI", Roboto, "Noto Sans SC", sans-serif; color: var(--ink); font-size: 15px;
+  background: radial-gradient(ellipse 65% 40% at 85% 8%, rgba(254,243,199,.55), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 8% 90%, rgba(251,207,232,.5), transparent 55%), linear-gradient(180deg, #fffaf5, #fdf2f8);
+  min-height: 100vh; padding: 14px 12px 40px;
+}
+.hz { font-family: "STKaiti", "KaiTi", "Kaiti SC", "楷体", "Noto Serif SC", serif; }
+.app { width: min(720px, 100%); margin: 0 auto; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; color: var(--pink-800); font-weight: 800; margin-bottom: 4px; }
+.brand .hz { font-size: 24px; } .brand .hz, .brand span { white-space: nowrap; }
+.title { text-align: center; color: var(--pink-700); font-weight: 700; margin-bottom: 12px; }
+.card { background: linear-gradient(165deg, rgba(255,251,245,.96), rgba(253,242,248,.94)); border: 1.5px solid rgba(249,168,212,.8); border-radius: 22px; padding: 18px 16px 20px; box-shadow: 0 12px 28px rgba(244,114,182,.16); }
+h2 { margin: 0 0 4px; color: var(--pink-800); text-align: center; font-size: clamp(19px, 3.6vw, 24px); }
+.lead { color: var(--ink-soft); text-align: center; margin: 0 0 12px; }
+.btn { appearance: none; border: none; cursor: pointer; font: inherit; font-weight: 800; color: #fff; background: linear-gradient(180deg, #f472b6, #db2777); border-radius: 14px; padding: 12px 22px; box-shadow: 0 6px 14px rgba(219,39,119,.26); transition: transform .12s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.ghost { background: #fff; color: var(--pink-700); border: 1.5px solid var(--pink-300); box-shadow: none; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 14px 0 4px; }
+.stage { background: #fff; border: 2px dashed var(--pink-300); border-radius: 18px; padding: 16px; text-align: center; }
+.muted { color: var(--ink-soft); }
+.py { color: var(--pink-700); font-weight: 700; }
+.prog { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bar { flex: 1; height: 10px; border-radius: 99px; background: var(--pink-200); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fcd34d, #f472b6); transition: width .35s; }
+.pill { font-weight: 800; color: var(--pink-800); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.chip { background: var(--pink-100); border: 1px solid var(--pink-300); border-radius: 10px; padding: 3px 9px; font-size: 18px; }
+.chip.miss { background: var(--bad-bg); border-color: #fb7185; }
+.fb { margin-top: 10px; padding: 10px 14px; border-radius: 12px; line-height: 1.6; text-align: left; }
+.fb.ok { background: var(--ok-bg); color: var(--ok); } .fb.bad { background: var(--bad-bg); color: var(--bad); }
+.fb .hz { font-size: 24px; color: var(--ink); }
+
+/* Màn 1 */
+.clues { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; text-align: left; }
+.clues li { background: var(--pink-100); border: 1.5px solid var(--pink-200); border-radius: 12px; padding: 9px 12px; }
+.clues li.locked { color: #c9a3b8; background: #faf5f8; text-align: center; font-style: italic; }
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0 0; }
+.opt { appearance: none; border: 2px solid var(--pink-300); border-radius: 18px; background: linear-gradient(180deg, #fffefb, #ffe4f1); padding: 14px 8px; cursor: pointer; text-align: center; color: var(--pink-800); }
+.opt .hz { font-size: clamp(30px, 8vw, 48px); display: block; line-height: 1.2; }
+.opt small { color: var(--ink-soft); font-size: 14px; }
+.opt.right { background: var(--ok-bg); border-color: #22c55e; }
+.opt.wrong { background: var(--bad-bg); border-color: #fb7185; opacity: .6; cursor: default; }
+.opt:disabled { cursor: default; }
+
+/* Màn 2 */
+.big-vi { font-size: clamp(24px, 6vw, 38px); font-weight: 800; color: var(--pink-800); }
+.wgrid { display: grid; gap: 6px; margin: 10px auto; justify-content: center; }
+.wrow { display: flex; gap: 6px; justify-content: center; }
+.wt { width: 42px; height: 50px; border: 2px solid var(--pink-300); border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; text-transform: uppercase; }
+.wt.g { background: #22c55e; color: #fff; border-color: #22c55e; } .wt.y { background: #f59e0b; color: #fff; border-color: #f59e0b; } .wt.x { background: #9ca3af; color: #fff; border-color: #9ca3af; }
+.kb { display: grid; gap: 6px; margin-top: 10px; }
+.kbr { display: flex; gap: 5px; justify-content: center; }
+.key { appearance: none; border: none; cursor: pointer; font: inherit; font-weight: 800; text-transform: uppercase; min-width: 28px; height: 42px; padding: 0 7px; border-radius: 8px; background: var(--pink-200); color: var(--pink-800); }
+.key.g { background: #22c55e; color: #fff; } .key.y { background: #f59e0b; color: #fff; } .key.x { background: #9ca3af; color: #fff; }
+.key.wide { min-width: 58px; }
+
+.score-big { font-size: 52px; font-weight: 800; color: var(--pink-700); text-align: center; }
+.stars { text-align: center; font-size: 34px; }
+.sum { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.sum li { background: #fff; border: 1.5px solid var(--pink-200); border-radius: 12px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><span class="hz">学赢中文</span><span>Xueying Zhongwen</span></div>
+  <div class="title">Trò chơi khởi động · HSK4 Bài 1-9</div>
+
+  <!-- Giới thiệu -->
+  <section class="card" id="intro">
+    <h2>Khởi động cùng từ vựng!</h2>
+    <p class="lead">Mỗi lượt chơi có <b>30 từ ngẫu nhiên</b> của Bài 1-9, trải qua 3 màn thử thách.</p>
+    <ul class="sum">
+      <li><span>🕵️ Màn 1 · Đoán từ bí ẩn</span><span class="muted">5 từ</span></li>
+      <li><span>🔤 Màn 2 · Wordle phiên âm</span><span class="muted">3 từ</span></li>
+      <li><span>🧩 Màn 3 · Tìm từ lạc nhóm</span><span class="muted">6 câu</span></li>
+    </ul>
+    <div class="row"><button class="btn" id="startBtn">Bắt đầu chơi</button></div>
+  </section>
+
+  <!-- Chơi -->
+  <section class="card" id="play" hidden>
+    <div class="prog"><div class="pill" id="stageName"></div><div class="bar"><i id="barFill"></i></div><div class="pill" id="scoreTxt"></div></div>
+
+    <div id="s1" hidden>
+      <h2>🕵️ Đoán từ bí ẩn</h2>
+      <p class="lead">Đọc gợi ý rồi chọn đúng từ. Bấm "Mở gợi ý tiếp theo" khi cần (mỗi gợi ý mở thêm -1 điểm). Chọn sai cũng tự mở gợi ý kế tiếp và bị trừ điểm.</p>
+      <div class="stage">
+        <div class="muted" id="s1Info"></div>
+        <ul class="clues" id="s1Clues"></ul>
+        <button class="btn ghost" id="s1Hint">💡 Mở gợi ý tiếp theo (-1 điểm)</button>
+        <div class="opts" id="s1Opts"></div>
+        <div id="s1Fb"></div>
+      </div>
+    </div>
+
+    <div id="s2" hidden>
+      <h2>🔤 Wordle phiên âm</h2>
+      <p class="lead">Đoán phiên âm không dấu thanh của từ. 🟩 đúng chỗ · 🟧 có nhưng sai chỗ · ⬜ không có.</p>
+      <div class="stage">
+        <div class="muted" id="s2Info"></div>
+        <div class="big-vi" id="s2Hint"></div>
+        <div class="wgrid" id="wGrid"></div>
+        <div id="wMsg" style="min-height:44px;font-weight:700"></div>
+      </div>
+      <div class="kb" id="wKb"></div>
+    </div>
+
+    <div id="s3" hidden>
+      <h2>🧩 Tìm từ lạc nhóm</h2>
+      <p class="lead">Trong 4 từ có 1 từ không cùng nhóm với ba từ còn lại. Chọn từ lạc nhóm.</p>
+      <div class="stage">
+        <div class="muted" id="s3Info"></div>
+        <div class="opts" id="s3Opts"></div>
+        <div id="s3Fb"></div>
+      </div>
+    </div>
+
+    <div class="row"><button class="btn" id="nextBtn" hidden>Tiếp theo ➜</button></div>
+  </section>
+
+  <!-- Kết quả -->
+  <section class="card" id="result" hidden>
+    <h2>Kết quả</h2>
+    <div class="stars" id="stars"></div>
+    <div class="score-big" id="finalScore"></div>
+    <p class="lead" id="comment"></p>
+    <ul class="sum" id="breakdown"></ul>
+    <div id="missBox" hidden>
+      <p class="muted" style="text-align:center;margin-bottom:0">Những từ cần ôn lại:</p>
+      <div class="chips" id="missChips"></div>
+    </div>
+    <div class="row"><button class="btn" id="againBtn">Chơi lại với 30 từ mới</button></div>
+  </section>
+</div>
+
+<script>
+/* ============ Từ vựng HSK4 bài 1-9 ============ */
+// g: nhóm cho "Tìm từ lạc nhóm" (n=người, q=quốc gia/ngôn ngữ, d=đại từ, c=chào hỏi lịch sự, w=từ hỏi, a=tính từ)
+const W = [
+  ["签证","qiānzhèng","visa","danh từ","n"],
+  ["入学","rùxué","nhập học; vào học","động từ ly hợp","v"],
+  ["通知","tōngzhī","thông báo; giấy báo","danh từ/ động từ",""],
+  ["证件","zhèngjiàn","giấy tờ tùy thân","danh từ","n"],
+  ["材料","cáiliào","tài liệu; vật liệu","danh từ","n"],
+  ["证","zhèng","chứng chỉ; bằng chứng","danh từ","n"],
+  ["任何","rènhé","bất kỳ; bất cứ","đại từ",""],
+  ["食堂","shítáng","nhà ăn; căng tin","danh từ","n"],
+  ["座","zuò","lượng từ (cho núi, tòa nhà)","lượng từ","mw"],
+  ["申请","shēnqǐng","xin; đăng ký; nộp đơn","động từ","v"],
+  ["奖学金","jiǎngxuéjīn","học bổng","danh từ","n"],
+  ["表现","biǎoxiàn","biểu hiện; thể hiện","động từ","v"],
+  ["获得","huòdé","đạt được; giành được","động từ","v"],
+  ["要是","yàoshi","nếu; giả sử","liên từ","cj"],
+  ["减轻","jiǎnqīng","giảm bớt; làm nhẹ","động từ","v"],
+  ["经济","jīngjì","kinh tế","danh từ","n"],
+  ["压力","yālì","áp lực; sức ép","danh từ","n"],
+  ["加油","jiāyóu","cố lên; nỗ lực","động từ ly hợp","v"],
+  ["随着","suízhe","cùng với; theo đà","giới từ","pr"],
+  ["课程","kèchéng","khóa học; môn học","danh từ","n"],
+  ["专业","zhuānyè","chuyên ngành; chuyên nghiệp","tính từ/ danh từ",""],
+  ["本科","běnkē","đại học; hệ đại học","danh từ","n"],
+  ["硕士","shuòshì","thạc sĩ","danh từ","n"],
+  ["研究生","yánjiūshēng","học viên cao học; nghiên cứu sinh","danh từ","n"],
+  ["博士","bóshì","tiến sĩ","danh từ","n"],
+  ["研究","yánjiū","nghiên cứu","động từ","v"],
+  ["活动","huódòng","hoạt động; di chuyển","danh từ/ động từ",""],
+  ["通过","tōngguò","thông qua; vượt qua","giới từ/ động từ",""],
+  ["交流","jiāoliú","giao lưu; trao đổi","động từ","v"],
+  ["适应","shìyìng","thích ứng; thích nghi","động từ","v"],
+  ["将来","jiānglái","tương lai; sau này","danh từ","n"],
+  ["国际","guójì","quốc tế","tính từ/ danh từ",""],
+  ["当","dāng","làm; đảm nhận","động từ","v"],
+  ["教育","jiàoyù","giáo dục","danh từ/ động từ",""],
+  ["成为","chéngwéi","trở thành","động từ","v"],
+  ["教师","jiàoshī","giáo viên; nhà giáo","danh từ","n"],
+  ["贸易","màoyì","thương mại; mậu dịch","danh từ","n"],
+  ["方面","fāngmiàn","phương diện; khía cạnh","danh từ","n"],
+  ["知识","zhīshi","kiến thức; tri thức","danh từ","n"],
+  ["另","lìng","khác; nữa","đại từ/ phó từ",""],
+  ["房东","fángdōng","chủ nhà","danh từ","n"],
+  ["出租","chūzū","cho thuê","động từ","v"],
+  ["房租","fángzū","tiền nhà; tiền thuê nhà","danh từ","n"],
+  ["收拾","shōushi","dọn dẹp; thu dọn","động từ","v"],
+  ["租","zū","thuê","động từ","v"],
+  ["嗯","ǹg","ừ; vâng","thán từ",""],
+  ["亮","liàng","sáng; rực rỡ","tính từ/ động từ",""],
+  ["就是","jiùshì","là được (đi với trợ từ 了 ở cuối câu)","trợ từ",""],
+  ["种","zhòng","trồng; gieo","động từ","v"],
+  ["周围","zhōuwéi","xung quanh; môi trường xung quanh","danh từ","n"],
+  ["不过","búguò","nhưng mà; có điều là","liên từ","cj"],
+  ["毕业","bìyè","tốt nghiệp","động từ ly hợp","v"],
+  ["恐怕","kǒngpà","e rằng; sợ rằng","phó từ","adv"],
+  ["热闹","rènao","náo nhiệt; ồn ào; sự náo nhiệt","tính từ/ danh từ/ động từ",""],
+  ["入住","rùzhù","chuyển vào ở; nhận phòng","động từ","v"],
+  ["日记","rìjì","nhật ký","danh từ","n"],
+  ["顺利","shùnlì","thuận lợi; thành công","tính từ","a"],
+  ["并","bìng","và; hoàn toàn (không)","liên từ/ phó từ",""],
+  ["客厅","kètīng","phòng khách","danh từ","n"],
+  ["台","tái","lượng từ (cho máy móc, thiết bị)","lượng từ","mw"],
+  ["厨房","chúfáng","nhà bếp; phòng bếp","danh từ","n"],
+  ["平常","píngcháng","ngày thường; bình thường","tính từ/ danh từ",""],
+  ["基本上","jīběnshàng","về cơ bản; nhìn chung","phó từ","adv"],
+  ["整个","zhěnggè","toàn bộ; toàn thể","tính từ","a"],
+  ["毛巾","máojīn","khăn lông","danh từ","n"],
+  ["建议","jiànyì","đề nghị; kiến nghị; lời đề nghị","danh từ/ động từ",""],
+  ["查看","chákàn","xem xét; kiểm tra","động từ","v"],
+  ["信息","xìnxī","thông tin; tin tức","danh từ","n"],
+  ["查找","cházhǎo","tìm kiếm; tra cứu","động từ","v"],
+  ["接着","jiēzhe","tiếp theo; sau đó","phó từ/ động từ",""],
+  ["同时","tóngshí","đồng thời; cùng lúc","liên từ/ danh từ",""],
+  ["位置","wèizhì","vị trí; địa điểm","danh từ","n"],
+  ["价格","jiàgé","giá cả; giá","danh từ","n"],
+  ["理想","lǐxiǎng","lý tưởng; lý tưởng","tính từ/ danh từ",""],
+  ["由于","yóuyú","do; bởi vì","giới từ/ liên từ",""],
+  ["工资","gōngzī","tiền lương; lương","danh từ","n"],
+  ["感","gǎn","cảm giác; cảm thụ","hậu tố",""],
+  ["十字路口","shízìlùkǒu","ngã tư; giao lộ","danh từ","n"],
+  ["直接","zhíjiē","trực tiếp; thẳng","tính từ","a"],
+  ["转","zhuǎn","rẽ; quay; chuyển","động từ","v"],
+  ["正好","zhènghǎo","vừa đúng lúc; vừa khéo; trùng hợp","phó từ/ tính từ",""],
+  ["熟悉","shúxī","quen thuộc; quen biết rõ","động từ","v"],
+  ["正","zhèng","chính; thẳng","tính từ","a"],
+  ["目的地","mùdìdì","điểm đến; đích đến","danh từ","n"],
+  ["下载","xiàzài","tải xuống; download","động từ","v"],
+  ["进行","jìnxíng","tiến hành; thực hiện","động từ","v"],
+  ["支付","zhīfù","thanh toán; trả tiền","động từ","v"],
+  ["软件","ruǎnjiàn","phần mềm; software","danh từ","n"],
+  ["不仅","bùjǐn","không chỉ... (mà còn)","liên từ","cj"],
+  ["扫码","sǎomǎ","quét mã QR","động từ ly hợp","v"],
+  ["结账","jiézhàng","thanh toán; tính tiền","động từ ly hợp","v"],
+  ["购物","gòuwù","mua sắm; đi chợ","động từ","v"],
+  ["订","dìng","đặt hàng; đặt trước","động từ","v"],
+  ["快递","kuàidì","chuyển phát nhanh; bưu kiện","danh từ","n"],
+  ["微信","Wēixìn","WeChat (ứng dụng nhắn tin)","danh từ riêng","pn"],
+  ["支付宝","Zhīfùbǎo","Alipay (ứng dụng thanh toán)","danh từ riêng","pn"],
+  ["现金","xiànjīn","tiền mặt","danh từ","n"],
+  ["网购","wǎnggòu","mua sắm trực tuyến","động từ","v"],
+  ["寄","jì","gửi; gửi bưu điện","động từ","v"],
+  ["等","děng","vân vân; v.v.","trợ từ",""],
+  ["货","huò","hàng hóa; đồ","danh từ","n"],
+  ["甚至","shènzhì","thậm chí; ngay cả","liên từ","cj"],
+  ["改变","gǎibiàn","thay đổi; biến đổi","động từ","v"],
+  ["手指","shǒuzhǐ","ngón tay","danh từ","n"],
+  ["乱","luàn","lung tung; bừa bãi; tùy tiện","phó từ/ tính từ",""],
+  ["管","guǎn","quản lý; kiểm soát","động từ","v"],
+  ["提供","tígōng","cung cấp; đưa ra","động từ","v"],
+  ["身份证","shēnfènzhèng","chứng minh nhân dân; CMND","danh từ","n"],
+  ["个人","gèrén","cá nhân; riêng tư","danh từ","n"],
+  ["能否","néngfǒu","có thể hay không; có...không","động từ","v"],
+  ["保护","bǎohù","bảo vệ; bảo hộ","động từ","v"],
+  ["于是","yúshì","thế là; vì vậy; do đó","liên từ","cj"],
+  ["密码","mìmǎ","mật khẩu; password","danh từ","n"],
+  ["随便","suíbiàn","tùy tiện; bất kỳ; thế nào cũng được","liên từ/ tính từ/ động từ",""],
+  ["技术","jìshù","kỹ thuật; công nghệ","danh từ","n"],
+  ["法律","fǎlǜ","pháp luật; luật pháp","danh từ","n"],
+  ["手段","shǒuduàn","phương tiện; thủ đoạn","danh từ","n"],
+  ["保证","bǎozhèng","đảm bảo; bảo đảm","danh từ/ động từ",""],
+  ["网络","wǎngluò","mạng lưới; mạng internet","danh từ","n"],
+  ["啊","ā","a; ôi (thán từ)","thán từ",""],
+  ["停","tíng","dừng; đỗ (xe)","động từ","v"],
+  ["交","jiāo","nộp; giao","động từ","v"],
+  ["费","fèi","phí; chi phí","danh từ/ động từ",""],
+  ["信号","xìnhào","tín hiệu","danh từ","n"],
+  ["感谢","gǎnxiè","cảm ơn; cảm tạ","động từ","v"],
+  ["联系","liánxì","liên hệ; liên lạc","động từ","v"],
+  ["方式","fāngshì","phương thức; cách thức","danh từ","n"],
+  ["客气","kèqi","khách sáo; lịch sự","tính từ/ động từ",""],
+  ["剩","shèng","còn lại; dư","động từ","v"],
+  ["提","tí","xách; mang (bằng tay)","động từ","v"],
+  ["袋子","dàizi","túi; bao","danh từ","n"],
+  ["重","zhòng","nặng; trọng lượng","tính từ/ danh từ",""],
+  ["算","suàn","tính; coi như","động từ","v"],
+  ["再说","zàishuō","hơn nữa; vả lại","liên từ","cj"],
+  ["之间","zhījiān","giữa; ở giữa","danh từ","n"],
+  ["互相","hùxiāng","lẫn nhau; tương hỗ","phó từ","adv"],
+  ["辛苦","xīnkǔ","vất vả; khổ cực","tính từ/ động từ",""],
+  ["出行","chūxíng","đi lại; xuất hành","động từ","v"],
+  ["距离","jùlí","khoảng cách; cách xa","danh từ/ động từ",""],
+  ["往往","wǎngwǎng","thường; thường thường","phó từ","adv"],
+  ["既","jì","vừa; đã","phó từ","adv"],
+  ["电动车","diàndòngchē","xe điện; xe đạp điện","danh từ","n"],
+  ["速度","sùdù","tốc độ; vận tốc","danh từ","n"],
+  ["充电","chōngdiàn","sạc điện; nạp điện","động từ ly hợp","v"],
+  ["流行","liúxíng","phổ biến; thịnh hành","động từ","v"],
+  ["省","shěng","tiết kiệm; giảm","động từ","v"],
+  ["力气","lìqi","sức lực; sức","danh từ","n"],
+  ["乘客","chéngkè","hành khách","danh từ","n"],
+  ["购买","gòumǎi","mua; mua sắm","động từ","v"],
+  ["食物","shíwù","thức ăn","danh từ","n"],
+  ["免费","miǎnfèi","miễn phí","động từ","v"],
+  ["早餐","zǎocān","bữa sáng","danh từ","n"],
+  ["来得及","láidejí","kịp; kịp giờ","động từ","v"],
+  ["鲜花","xiānhuā","hoa tươi","danh từ","n"],
+  ["顺便","shùnbiàn","tiện; nhân tiện","phó từ","adv"],
+  ["心情","xīnqíng","tâm trạng","danh từ","n"],
+  ["更加","gèngjiā","càng; hơn","phó từ","adv"],
+  ["愉快","yúkuài","vui vẻ; vui sướng","tính từ","a"],
+  ["至少","zhìshǎo","ít nhất; tối thiểu","phó từ","adv"],
+  ["中餐","zhōngcān","đồ ăn Trung Quốc; bữa trưa","danh từ","n"],
+  ["专门","zhuānmén","đặc biệt; chuyên môn; riêng","phó từ/ tính từ",""],
+  ["煮","zhǔ","nấu; đun","động từ","v"],
+  ["油","yóu","dầu","danh từ","n"],
+  ["道","dào","lượng từ (cho món ăn)","lượng từ","mw"],
+  ["熟","shú","chín; quen thuộc","tính từ","a"],
+  ["倒","dào","đổ; rót","động từ","v"],
+  ["辣椒","làjiāo","ớt; ớt cay","danh từ","n"],
+  ["辣","là","cay","tính từ","a"],
+  ["水煮鱼","Shuǐzhǔyú","Cá luộc Tứ Xuyên trong dầu ớt","danh từ riêng","pn"],
+  ["敢","gǎn","dám","động từ","v"],
+  ["肚子","dùzi","bụng; dạ dày","danh từ","n"],
+  ["相同","xiāngtóng","giống nhau; tương đồng","tính từ","a"],
+  ["顺序","shùnxù","thứ tự","danh từ","n"],
+  ["够","gòu","đủ; đủ để","phó từ/ động từ",""],
+  ["不够","búgòu","không đủ","phó từ/ động từ",""],
+  ["达到","dádào","đạt đến; đạt được","động từ","v"],
+  ["聚","jù","tụ tập; tụ họp","động từ","v"],
+  ["午餐","wǔcān","bữa trưa; cơm trưa","danh từ","n"],
+  ["咸","xián","mặn","tính từ","a"],
+  ["凉","liáng","mát; lạnh","tính từ","a"],
+  ["酸","suān","chua; tê","tính từ","a"],
+  ["汤","tāng","canh; súp","danh từ","n"],
+  ["各","gè","mỗi; từng","đại từ/ phó từ",""],
+  ["付","fù","trả; thanh toán","động từ","v"],
+  ["聚餐","jùcān","ăn cơm cùng nhau; bữa ăn tụ họp","động từ ly hợp","v"],
+  ["辣子鸡","Làzijī","Gà cay","danh từ riêng","pn"],
+  ["松鼠鳜鱼","Sōngshǔ Guìyú","Cá quế hình con sóc","danh từ riêng","pn"],
+  ["红烧羊肉","Hóngshāo Yángròu","Thịt cừu kho tương","danh từ riêng","pn"],
+  ["贵州","Guìzhōu","Tỉnh Quý Châu","danh từ riêng","pn"],
+  ["酸汤米线","Suāntāng Mǐxiàn","Bún nước chua","danh từ riêng","pn"],
+  ["随意","suíyì","tùy tiện; theo ý muốn","tính từ","a"],
+  ["正式","zhèngshì","chính thức","tính từ","a"],
+  ["普通","pǔtōng","bình thường; phổ thông","tính từ","a"],
+  ["重视","zhòngshì","chú trọng; coi trọng","động từ","v"],
+  ["座位","zuòwèi","chỗ ngồi","danh từ","n"],
+  ["安排","ānpái","sắp xếp; bố trí","động từ","v"],
+  ["按照","ànzhào","theo; dựa theo","giới từ","pr"],
+  ["年龄","niánlíng","tuổi; độ tuổi","danh từ","n"],
+  ["面对","miànduì","đối diện; đối mặt","động từ","v"],
+  ["主人","zhǔrén","chủ nhà; chủ","danh từ","n"],
+  ["尊重","zūnzhòng","tôn trọng; kính trọng","động từ","v"],
+  ["咳嗽","késou","ho; cough","động từ","v"],
+  ["咳","ké","ho","động từ","v"],
+  ["厉害","lìhai","nghiêm trọng; dữ dội","tính từ","a"],
+  ["严重","yánzhòng","nghiêm trọng","tính từ","a"],
+  ["赶快","gǎnkuài","mau chóng; vội vàng","phó từ","adv"],
+  ["陪","péi","đi cùng; hộ tống","động từ","v"],
+  ["翻译","fānyì","phiên dịch; biên dịch; người phiên dịch","danh từ/ động từ",""],
+  ["护士","hùshi","y tá","danh từ","n"],
+  ["表","biǎo","bảng; biểu mẫu","danh từ","n"],
+  ["性别","xìngbié","giới tính","danh từ","n"],
+  ["国籍","guójí","quốc tịch","danh từ","n"],
+  ["家庭","jiātíng","gia đình","danh từ","n"],
+  ["地址","dìzhǐ","địa chỉ","danh từ","n"],
+  ["挂号","guàhào","đăng ký (đặc biệt ở bệnh viện)","động từ ly hợp","v"],
+  ["排队","páiduì","xếp hàng","động từ ly hợp","v"],
+  ["大厅","dàtīng","sảnh (chính)","danh từ","n"],
+  ["偶尔","ǒu'ěr","thỉnh thoảng","phó từ/ tính từ",""],
+  ["身","shēn","cơ thể; (áo quần) bộ","danh từ/ danh lượng từ",""],
+  ["结果","jiéguǒ","kết quả; do đó","liên từ/ danh từ",""],
+  ["性","xìng","dùng để chỉ tính chất, đặc điểm, phạm vi, v.v.","hậu tố",""],
+  ["体温","tǐwēn","thân nhiệt","danh từ","n"],
+  ["降","jiàng","giảm; hạ","động từ","v"],
+  ["光","guāng","chỉ; merely","phó từ","adv"],
+  ["打针","dǎzhēn","tiêm; chích","động từ ly hợp","v"],
+  ["有效","yǒuxiào","có hiệu quả","động từ","v"],
+  ["按时","ànshí","đúng giờ","phó từ","adv"],
+  ["汗","hàn","mồ hôi","danh từ","n"],
+  ["醒","xǐng","thức dậy","động từ","v"],
+  ["感觉","gǎnjué","cảm thấy; cảm giác","danh từ/ động từ",""],
+  ["低","dī","thấp; dưới mức trung bình","tính từ","a"],
+  ["难受","nánshòu","khó chịu","tính từ","a"],
+  ["通","tōng","biết; hiểu","động từ","v"],
+  ["过程","guòchéng","quá trình","danh từ","n"],
+  ["部","bù","phòng ban; bộ phận","danh từ","n"],
+  ["收费","shōufèi","thu phí","động từ ly hợp","v"],
+  ["情况","qíngkuàng","tình hình; tình trạng","danh từ","n"],
+  ["好","hǎo","để; nhằm","động từ","v"],
+  ["治疗","zhìliáo","điều trị; chữa trị","động từ","v"],
+  ["步","bù","bước","danh từ","n"],
+  ["打扰","dǎrǎo","làm phiền; quấy rầy","động từ","v"],
+  ["市场","shìchǎng","thị trường","danh từ","n"],
+  ["调查","diàochá","điều tra; khảo sát","động từ","v"],
+  ["计划","jìhuà","kế hoạch; lập kế hoạch","danh từ/ động từ",""],
+  ["内容","nèiróng","nội dung","danh từ","n"],
+  ["改","gǎi","sửa; thay đổi","động từ","v"],
+  ["细心","xìxīn","tỉ mỉ; cẩn thận","tính từ","a"],
+  ["客户","kèhù","khách hàng","danh từ","n"],
+  ["真正","zhēnzhèng","thực sự; chân chính","phó từ/ tính từ",""],
+  ["想法","xiǎngfǎ","cách nghĩ; ý kiến","danh từ","n"],
+  ["任务","rènwu","nhiệm vụ","danh từ","n"],
+  ["及时","jíshí","kịp thời; đúng lúc","phó từ/ tính từ",""],
+  ["出差","chūchāi","đi công tác","động từ ly hợp","v"],
+  ["经验","jīngyàn","kinh nghiệm","danh từ","n"],
+  ["采访","cǎifǎng","phỏng vấn","động từ","v"],
+  ["产品","chǎnpǐn","sản phẩm","danh từ","n"],
+  ["看法","kànfǎ","cách nhìn; ý kiến","danh từ","n"],
+  ["提前","tíqián","làm trước; sớm hơn","động từ","v"],
+  ["便于","biànyú","thuận tiện cho; dễ dàng","động từ","v"],
+  ["既然","jìrán","đã; vì","liên từ","cj"],
+  ["谈","tán","nói chuyện; bàn luận","động từ","v"],
+  ["笔","bǐ","dùng cho các khoản tiền, giao dịch tài chính, v.v.","danh lượng từ",""],
+  ["生意","shēngyi","việc buôn bán; kinh doanh","danh từ","n"],
+  ["困难","kùnnan","khó khăn; khó","tính từ/ danh từ",""],
+  ["优点","yōudiǎn","ưu điểm","danh từ","n"],
+  ["缺点","quēdiǎn","khuyết điểm; nhược điểm","danh từ","n"],
+  ["实际","shíjì","thực tế; thực tiễn","tính từ/ danh từ",""],
+  ["效果","xiàoguǒ","hiệu quả; kết quả","danh từ","n"],
+  ["点","diǎn","điểm; khía cạnh","danh từ","n"],
+  ["一下","yíxià","ngay lập tức","phó từ","adv"],
+  ["份","fèn","dùng để chỉ phần, bản, bộ, v.v.","danh lượng từ",""],
+  ["积累","jīlěi","tích lũy; tích góp","động từ","v"],
+  ["使","shǐ","khiến; làm cho","động từ","v"],
+  ["进入","jìnrù","đi vào; bước vào","động từ","v"],
+  ["社会","shèhuì","xã hội","danh từ","n"],
+  ["管理","guǎnlǐ","quản lý","động từ","v"],
+  ["基础","jīchǔ","nền tảng; cơ sở","danh từ","n"],
+  ["能力","nénglì","năng lực; khả năng","danh từ","n"],
+  ["今后","jīnhòu","từ nay về sau; sau này","danh từ","n"],
+  ["紧张","jǐnzhāng","căng thẳng; hồi hộp","tính từ","a"],
+  ["放松","fàngsōng","thư giãn","động từ","v"],
+  ["呀","yā","ạ; nhé (thán từ)","thán từ",""],
+  ["不管","bùguǎn","bất kể; dù","liên từ","cj"],
+  ["郊区","jiāoqū","ngoại ô; vùng ngoại ô","danh từ","n"],
+  ["游玩","yóuwán","đi chơi; du ngoạn","động từ","v"],
+  ["主意","zhǔyi","chủ ý; ý kiến","danh từ","n"],
+  ["外出","wàichū","ra ngoài; đi ra ngoài","động từ","v"],
+  ["戴","dài","đội; đeo","động từ","v"],
+  ["帽子","màozi","mũ; nón","danh từ","n"],
+  ["长城","Chángchéng","Vạn Lý Trường Thành","danh từ riêng","pn"],
+  ["项目","xiàngmù","dự án; hạng mục","danh từ","n"],
+  ["加班","jiābān","tăng ca; làm thêm giờ","động từ ly hợp","v"],
+  ["熬夜","áoyè","thức khuya","động từ ly hợp","v"],
+  ["否则","fǒuzé","nếu không thì; bằng không","liên từ","cj"],
+  ["失去","shīqù","mất đi; đánh mất","động từ","v"],
+  ["值得","zhídé","đáng; xứng đáng","động từ","v"],
+  ["暂停","zàntíng","tạm dừng; tạm ngưng","động từ","v"],
+  ["之后","zhīhòu","sau đó; về sau","danh từ","n"],
+  ["风景","fēngjǐng","phong cảnh; cảnh sắc","danh từ","n"],
+  ["效率","xiàolǜ","hiệu suất; hiệu quả","danh từ","n"],
+  ["下降","xiàjiàng","giảm xuống; sụt giảm","động từ","v"],
+  ["相比","xiāngbǐ","so sánh; so với","động từ","v"],
+  ["因此","yīncǐ","do đó; vì vậy","liên từ","cj"],
+  ["提醒","tíxǐng","nhắc nhở; lưu ý","động từ","v"],
+  ["与","yǔ","và; với","giới từ/ liên từ",""],
+  ["大自然","dàzìrán","thiên nhiên; đại tự nhiên","danh từ","n"],
+  ["美丽","měilì","xinh đẹp; đẹp đẽ","tính từ","a"],
+  ["景色","jǐngsè","cảnh sắc; phong cảnh","danh từ","n"],
+  ["首都","shǒudū","thủ đô","danh từ","n"],
+  ["市区","shìqū","nội thành; khu vực thành phố","danh từ","n"],
+  ["眼前","yǎnqián","trước mắt; ngay trước mắt","danh từ","n"],
+  ["美景","měijǐng","cảnh đẹp; phong cảnh đẹp","danh từ","n"],
+  ["参观","cānguān","tham quan; đi thăm","động từ","v"],
+  ["景点","jǐngdiǎn","điểm tham quan; danh lam thắng cảnh","danh từ","n"],
+  ["交通","jiāotōng","giao thông; đi lại","danh từ","n"],
+  ["乘坐","chéngzuò","đi; ngồi (phương tiện)","động từ","v"],
+  ["十分","shífēn","vô cùng; rất","phó từ","adv"],
+  ["实际上","shíjìshàng","thực tế là; trên thực tế","phó từ","adv"],
+  ["故宫","Gùgōng","Cố Cung (Bảo tàng Cung điện ở Bắc Kinh)","danh từ riêng","pn"],
+  ["祝","zhù","chúc; chúc mừng","động từ","v"],
+  ["巧克力","qiǎokèlì","sô cô la","danh từ","n"],
+  ["感动","gǎndòng","cảm động; làm cảm động","tính từ/ động từ",""],
+  ["浪漫","làngmàn","lãng mạn","tính từ","a"],
+  ["幽默","yōumò","hài hước; hóm hỉnh","tính từ","a"],
+  ["耐心","nàixīn","kiên nhẫn; sự kiên nhẫn","tính từ/ danh từ",""],
+  ["吸引","xīyǐn","thu hút; hấp dẫn","động từ","v"],
+  ["当时","dāngshí","lúc đó; khi đó","danh từ","n"],
+  ["错过","cuòguò","bỏ lỡ; lỡ","động từ","v"],
+  ["幸运","xìngyùn","may mắn; sự may mắn","tính từ/ danh từ",""],
+  ["幸福","xìngfú","hạnh phúc","tính từ/ danh từ",""],
+  ["尽管","jǐnguǎn","mặc dù","liên từ","cj"],
+  ["性格","xìnggé","tính cách","danh từ","n"],
+  ["共同","gòngtóng","chung; chung nhau","tính từ","a"],
+  ["责任","zérèn","trách nhiệm","danh từ","n"],
+  ["相互","xiānghù","lẫn nhau; tương hỗ","phó từ","adv"],
+  ["理解","lǐjiě","hiểu; thông cảm","động từ","v"],
+  ["支持","zhīchí","ủng hộ; hỗ trợ","động từ","v"],
+  ["印象","yìnxiàng","ấn tượng","danh từ","n"],
+  ["实在","shízài","thật thà; đáng tin cậy; thực sự","phó từ/ tính từ",""],
+  ["阳光","yángguāng","ánh nắng; (tính cách) cởi mở, vui vẻ","tính từ/ danh từ",""],
+  ["负责","fùzé","có trách nhiệm; chịu trách nhiệm","tính từ/ động từ",""],
+  ["积极","jījí","tích cực","tính từ","a"],
+  ["此","cǐ","này; đây","đại từ",""],
+  ["从此","cóngcǐ","từ đó; từ đây","phó từ","adv"],
+  ["产生","chǎnshēng","nảy sinh; tạo ra","động từ","v"],
+  ["爱情","àiqíng","tình yêu","danh từ","n"],
+  ["间","jiān","giữa; khoảng","danh từ","n"],
+  ["友情","yǒuqíng","tình bạn","danh từ","n"],
+  ["美好","měihǎo","tốt đẹp; đẹp đẽ","tính từ","a"],
+  ["人生","rénshēng","cuộc đời","danh từ","n"],
+  ["精彩","jīngcǎi","đặc sắc; tuyệt vời","tính từ","a"],
+  ["感情","gǎnqíng","tình cảm","danh từ","n"],
+  ["深","shēn","sâu; sâu sắc","tính từ","a"],
+  ["经营","jīngyíng","vun đắp; quản lý","động từ","v"],
+  ["对方","duìfāng","đối phương; người kia","danh từ","n"],
+  ["感受","gǎnshòu","cảm nhận; cảm thấy","danh từ/ động từ",""],
+  ["尤其","yóuqí","đặc biệt là; nhất là","phó từ","adv"],
+  ["日子","rìzi","cuộc sống; ngày tháng","danh từ","n"],
+  ["从来","cónglái","từ trước đến nay luôn","phó từ","adv"]
+].map(([h, p, m, t, g]) => ({ h, p, m, t, g }));
+const GROUPS = {
+  n: "Danh từ", v: "Động từ", a: "Tính từ", adv: "Phó từ", cj: "Liên từ", mw: "Lượng từ", pr: "Giới từ", pn: "Danh từ riêng (tên người, địa danh)"
+};
+const $ = id => document.getElementById(id);
+const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z]/gi, '').toLowerCase();
+const BAD_PAIR = new Set(['n|pn', 'pn|n']);
+
+/* ============ Chọn 30 từ ngẫu nhiên và dựng 3 màn ============ */
+function buildOddRounds(set, n) {
+  const byG = {}; set.forEach(w => { if (w.g) (byG[w.g] = byG[w.g] || []).push(w); });
+  const mains = Object.keys(byG).filter(g => byG[g].length >= 3);
+  const rounds = [], seen = new Set();
+  for (let tries = 0; tries < 200 && rounds.length < n; tries++) {
+    if (!mains.length) break;
+    const m = mains[Math.floor(Math.random() * mains.length)];
+    const others = Object.keys(byG).filter(g => g !== m && !BAD_PAIR.has(m + '|' + g));
+    if (!others.length) continue;
+    const o = others[Math.floor(Math.random() * others.length)];
+    const three = shuffle(byG[m]).slice(0, 3), odd = shuffle(byG[o])[0];
+    const key = three.map(w => w.h).sort().join() + odd.h;
+    if (seen.has(key)) continue; seen.add(key);
+    rounds.push({ m, o, odd, opts: shuffle([...three, odd]) });
+  }
+  return rounds;
+}
+function buildSession() {
+  for (let t = 0; t < 500; t++) {
+    const set = shuffle(W).slice(0, 30);
+    const odd = buildOddRounds(set, 6);
+    const wl = set.filter(w => { const k = strip(w.p); return k.length >= 4 && k.length <= 8 && w.h.length >= 2; });
+    if (odd.length >= 6 && wl.length >= 3) {
+      const s1 = shuffle(set).slice(0, 5);
+      const s2 = shuffle(wl).slice(0, 3).map(w => ({ ...w, k: strip(w.p) }));
+      return { set, s1, s2, s3: odd };
+    }
+  }
+  throw new Error('Không dựng được bộ từ');
+}
+
+/* ============ Trạng thái chung ============ */
+let S, stage = 0, idx = 0, score = { s1: 0, s2: 0, s3: 0 }, miss = new Map();
+const MAX = { s1: 20, s2: 18, s3: 18 };
+const total = () => score.s1 + score.s2 + score.s3;
+function noteMiss(w) { miss.set(w.h, w); }
+function show(id) { ['intro', 'play', 'result'].forEach(x => $(x).hidden = x !== id); }
+function header() {
+  const names = ['Màn 1/3', 'Màn 2/3', 'Màn 3/3'], len = [S.s1.length, S.s2.length, S.s3.length][stage];
+  $('stageName').textContent = names[stage];
+  $('barFill').style.width = ((idx) / len * 100) + '%';
+  $('scoreTxt').textContent = `⭐ ${total()}`;
+  ['s1', 's2', 's3'].forEach((id, i) => $(id).hidden = i !== stage);
+}
+function startGame() {
+  S = buildSession(); stage = 0; idx = 0; score = { s1: 0, s2: 0, s3: 0 }; miss = new Map();
+  show('play'); loadItem();
+}
+function advance() {
+  idx++;
+  const len = [S.s1.length, S.s2.length, S.s3.length][stage];
+  if (idx >= len) { stage++; idx = 0; }
+  if (stage > 2) return finish();
+  loadItem();
+}
+function loadItem() { $('nextBtn').hidden = true; header(); [loadS1, loadS2, loadS3][stage](); }
+$('nextBtn').onclick = advance;
+$('startBtn').onclick = startGame; $('againBtn').onclick = startGame;
+
+/* ============ Màn 1: Đoán từ bí ẩn ============ */
+let c1 = null;
+function loadS1() {
+  const w = S.s1[idx];
+  const sameLen = S.set.filter(x => x !== w && x.h.length === w.h.length);
+  const pool = sameLen.length >= 3 ? sameLen : S.set.filter(x => x !== w);
+  c1 = { w, wrong: 0, step: 1, done: false, bad: new Set(), opts: shuffle([w, ...shuffle(pool).slice(0, 3)]) };
+  renderS1();
+}
+function s1Clues(w) {
+  return [
+    `Loại từ: <b>${w.t}</b> · Có <b>${w.h.length}</b> chữ Hán`,
+    `Chữ cái đầu của phiên âm: <b class="py">${w.p[0].toUpperCase()}</b>`,
+    `Phiên âm: <b class="py">${w.p}</b>`,
+    `Nghĩa tiếng Việt: <b>${w.m}</b>`
+  ];
+}
+function renderS1() {
+  const { w } = c1, cl = s1Clues(w);
+  $('s1Info').textContent = `Từ ${idx + 1}/${S.s1.length} · Điểm nếu đoán đúng lúc này: ${Math.max(1, 4 - c1.wrong)}`;
+  $('s1Clues').innerHTML = cl.map((c, i) => i < c1.step ? `<li>${i + 1}. ${c}</li>` : `<li class="locked">Gợi ý ${i + 1} đang ẩn</li>`).join('');
+  $('s1Hint').hidden = c1.done || c1.step >= 4;
+  $('s1Opts').innerHTML = '';
+  c1.opts.forEach(o => {
+    const b = document.createElement('button'); b.className = 'opt';
+    b.innerHTML = `<span class="hz">${o.h}</span>`;
+    if (c1.done) { b.disabled = true; if (o === w) b.classList.add('right'); }
+    else if (c1.bad.has(o)) { b.classList.add('wrong'); b.disabled = true; }
+    b.onclick = () => pickS1(o, b); $('s1Opts').appendChild(b);
+  });
+}
+$('s1Hint').onclick = () => {
+  if (!c1 || c1.done || c1.step >= 4) return;
+  c1.step++; c1.wrong++; $('s1Fb').innerHTML = ''; renderS1();
+};
+function pickS1(o) {
+  if (c1.done) return;
+  if (o === c1.w) {
+    c1.done = true; const pts = Math.max(1, 4 - c1.wrong); score.s1 += pts; if (c1.wrong) noteMiss(c1.w);
+    renderS1();
+    $('s1Fb').innerHTML = `<div class="fb ok">✔ Chính xác! <span class="hz">${c1.w.h}</span> <span class="py">${c1.w.p}</span> - ${c1.w.m} (+${pts} điểm)</div>`;
+    $('nextBtn').hidden = false; $('nextBtn').textContent = idx === S.s1.length - 1 ? 'Sang Màn 2 ➜' : 'Từ tiếp theo ➜'; header();
+  } else {
+    c1.bad.add(o); c1.wrong++; c1.step = Math.min(4, c1.step + 1); $('s1Fb').innerHTML = ''; renderS1();
+  }
+}
+
+/* ============ Màn 2: Wordle phiên âm ============ */
+let wd = null;
+function wEval(g) {
+  const a = wd.w.k.split(''), res = Array(g.length).fill('x'), cnt = {};
+  a.forEach((c, i) => { if (g[i] === c) res[i] = 'g'; else cnt[c] = (cnt[c] || 0) + 1; });
+  g.split('').forEach((c, i) => { if (res[i] !== 'g' && cnt[c] > 0) { res[i] = 'y'; cnt[c]--; } });
+  return res;
+}
+function loadS2() {
+  const w = S.s2[idx];
+  wd = { w, guesses: [], cur: '', over: false, keys: {} };
+  $('s2Info').textContent = `Từ ${idx + 1}/${S.s2.length} · ${w.t} · ${w.k.length} chữ cái, viết liền, không dấu`;
+  $('s2Hint').textContent = w.m; $('wMsg').textContent = ''; wRender();
+}
+function wRender() {
+  const L = wd.w.k.length, grid = $('wGrid'); grid.innerHTML = '';
+  for (let r = 0; r < 6; r++) {
+    const row = document.createElement('div'); row.className = 'wrow';
+    const g = wd.guesses[r], isCur = r === wd.guesses.length && !wd.over, ev = g ? wEval(g) : null;
+    for (let i = 0; i < L; i++) {
+      const t = document.createElement('div'); t.className = 'wt' + (ev ? ' ' + ev[i] : '');
+      t.textContent = g ? g[i] : (isCur ? (wd.cur[i] || '') : ''); row.appendChild(t);
+    }
+    grid.appendChild(row);
+  }
+  $('wKb').innerHTML = '';
+  ['qwertyuiop', 'asdfghjkl', '⏎zxcvbnm⌫'].forEach(r => {
+    const d = document.createElement('div'); d.className = 'kbr';
+    r.split('').forEach(ch => {
+      const b = document.createElement('button'); b.className = 'key' + (ch === '⏎' || ch === '⌫' ? ' wide' : '') + (wd.keys[ch] ? ' ' + wd.keys[ch] : '');
+      b.textContent = ch; b.onclick = () => wKey(ch); d.appendChild(b);
+    });
+    $('wKb').appendChild(d);
+  });
+}
+function wKey(k) {
+  if (stage !== 1 || !wd || wd.over) return;
+  if (k === '⌫' || k === 'Backspace') wd.cur = wd.cur.slice(0, -1);
+  else if (k === '⏎' || k === 'Enter') {
+    if (wd.cur.length !== wd.w.k.length) { $('wMsg').textContent = `Cần đủ ${wd.w.k.length} chữ cái.`; wRender(); return; }
+    wd.guesses.push(wd.cur);
+    const ev = wEval(wd.cur), rank = { x: 1, y: 2, g: 3 };
+    wd.cur.split('').forEach((c, i) => { if (!wd.keys[c] || rank[ev[i]] > rank[wd.keys[c]]) wd.keys[c] = ev[i]; });
+    const info = `<span class="hz" style="font-size:28px">${wd.w.h}</span> <span class="py">${wd.w.p}</span>`;
+    if (wd.cur === wd.w.k) {
+      wd.over = true; const pts = 7 - wd.guesses.length; score.s2 += pts; if (wd.guesses.length > 3) noteMiss(wd.w);
+      $('wMsg').innerHTML = `🎉 Chính xác! ${info} (+${pts} điểm)`; endS2();
+    } else if (wd.guesses.length >= 6) {
+      wd.over = true; noteMiss(wd.w); $('wMsg').innerHTML = `Hết lượt. Đáp án: ${info}`; endS2();
+    } else $('wMsg').textContent = '';
+    wd.cur = '';
+  } else if (/^[a-z]$/.test(k) && wd.cur.length < wd.w.k.length) {
+    wd.cur += k;
+    if (wd.cur.length === wd.w.k.length) return wKey('Enter'); // đủ ô thì tự động chấm
+  }
+  wRender();
+}
+function endS2() { $('nextBtn').hidden = false; $('nextBtn').textContent = idx === S.s2.length - 1 ? 'Sang Màn 3 ➜' : 'Từ tiếp theo ➜'; header(); }
+document.addEventListener('keydown', e => {
+  if (stage !== 1 || $('play').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === 'Enter' || k === 'Backspace' || /^[a-z]$/.test(k)) { e.preventDefault(); wKey(k); }
+});
+
+/* ============ Màn 3: Tìm từ lạc nhóm ============ */
+let o3 = null;
+function loadS3() {
+  o3 = { r: S.s3[idx], locked: false };
+  $('s3Info').textContent = `Câu ${idx + 1}/${S.s3.length}`; $('s3Fb').innerHTML = '';
+  $('s3Opts').innerHTML = '';
+  o3.r.opts.forEach(w => {
+    const b = document.createElement('button'); b.className = 'opt';
+    b.innerHTML = `<span class="hz">${w.h}</span>`;
+    b.onclick = () => pickS3(b, w); $('s3Opts').appendChild(b);
+  });
+}
+function pickS3(btn, w) {
+  if (o3.locked) return; o3.locked = true;
+  const r = o3.r, ok = w === r.odd;
+  if (ok) score.s3 += 3; else { noteMiss(r.odd); noteMiss(w); }
+  [...$('s3Opts').children].forEach((b, i) => { if (r.opts[i] === r.odd) b.classList.add('right'); else if (b === btn) b.classList.add('wrong'); });
+  $('s3Fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✔ Chính xác! (+3 điểm)' : '✘ Chưa đúng.'} Ba từ còn lại cùng nhóm <b>${GROUPS[r.m]}</b>, còn <span class="hz">${r.odd.h}</span> (${r.odd.m}) thuộc nhóm <b>${GROUPS[r.o]}</b>.</div>`;
+  $('nextBtn').hidden = false; $('nextBtn').textContent = idx === S.s3.length - 1 ? 'Xem kết quả ➜' : 'Câu tiếp theo ➜'; header();
+}
+
+/* ============ Kết quả ============ */
+function finish() {
+  const t = total(), max = MAX.s1 + MAX.s2 + MAX.s3, pct = t / max;
+  $('stars').textContent = pct >= .85 ? '⭐⭐⭐' : pct >= .6 ? '⭐⭐☆' : '⭐☆☆';
+  $('finalScore').textContent = `${t}/${max}`;
+  $('comment').textContent = pct >= .85 ? 'Xuất sắc! Bạn nhớ từ vựng Bài 1-9 rất chắc!' : pct >= .6 ? 'Rất tốt! Xem lại vài từ bên dưới nhé.' : 'Cố lên! Ôn lại các từ bên dưới rồi chơi thêm lượt nữa nhé.';
+  $('breakdown').innerHTML = [['🕵️ Màn 1 · Đoán từ bí ẩn', score.s1, MAX.s1], ['🔤 Màn 2 · Wordle phiên âm', score.s2, MAX.s2], ['🧩 Màn 3 · Tìm từ lạc nhóm', score.s3, MAX.s3]]
+    .map(([n, s, m]) => `<li><span>${n}</span><b>${s}/${m}</b></li>`).join('');
+  $('missBox').hidden = !miss.size;
+  $('missChips').innerHTML = [...miss.values()].map(w => `<span class="chip miss"><span class="hz">${w.h}</span> <small class="py">${w.p}</small> <small>${w.m}</small></span>`).join('');
+  show('result');
+}
+</script>
+</body>
+</html>
